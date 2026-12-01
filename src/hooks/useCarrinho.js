@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { CarrinhoContext } from '../context/CarrinhoContext'
+import { CarrinhoContext } from '../context/carrinhoContextInstance'
 
 /**
  * Hook personalizado para consumir o estado global do carrinho.

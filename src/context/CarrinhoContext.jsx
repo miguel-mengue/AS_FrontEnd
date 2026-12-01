@@ -1,6 +1,5 @@
-import { createContext, useState } from 'react'
-
-export const CarrinhoContext = createContext(null)
+import { useState } from 'react'
+import { CarrinhoContext } from './carrinhoContextInstance'
 
 /**
  * Provedor global do carrinho de compras usando Context API.
