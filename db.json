@@ -1,0 +1,76 @@
+{
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Teclado Mecânico Keychron K2 RGB",
+      "descricao": "Teclado mecânico compacto 75% sem fio com switches Brown táteis, retroiluminação RGB e conexão Bluetooth ou USB-C.",
+      "preco": 549.90,
+      "imagem": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
+      "estoque": 8
+    },
+    {
+      "id": 2,
+      "nome": "Mouse Gamer Sem Fio Logitech Pro X",
+      "descricao": "Mouse ultraleve de 63g com sensor óptico HERO 25K, bateria de até 70 horas e pés em PTFE de baixo atrito.",
+      "preco": 689.00,
+      "imagem": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80",
+      "estoque": 2
+    },
+    {
+      "id": 3,
+      "nome": "Headset Studio Wireless ANC",
+      "descricao": "Fones circum-auriculares com cancelamento ativo de ruído, drivers de 40mm e microfone com redução de ruído ambiente.",
+      "preco": 479.90,
+      "imagem": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      "estoque": 0
+    },
+    {
+      "id": 4,
+      "nome": "Monitor Ultrawide 29\" IPS 100Hz",
+      "descricao": "Monitor Full HD Ultrawide 21:9 com painel IPS, cobertura 99% sRGB, entradas HDMI/DisplayPort e ajuste de inclinação.",
+      "preco": 1399.00,
+      "imagem": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
+      "estoque": 5
+    },
+    {
+      "id": 5,
+      "nome": "Fone In-Ear Bluetooth TWS Pro",
+      "descricao": "Fones intra-auriculares compactos com estojo de carregamento USB-C, proteção IPX4 contra respingos e baixa latência.",
+      "preco": 249.90,
+      "imagem": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
+      "estoque": 12
+    },
+    {
+      "id": 6,
+      "nome": "Setup Dock Station USB-C 8 em 1",
+      "descricao": "Hub multifuncional em alumínio com saída HDMI 4K, leitor SD/microSD, porta Ethernet Gigabit e Power Delivery 100W.",
+      "preco": 319.00,
+      "imagem": "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80",
+      "estoque": 1
+    },
+    {
+      "id": 7,
+      "nome": "Teclado Custom TKL Hot-Swappable",
+      "descricao": "Teclado Tenkeyless com keycaps PBT double-shot, placa hot-swappable para troca rápida de switches e cabo coiled destacável.",
+      "preco": 629.50,
+      "imagem": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=800&q=80",
+      "estoque": 6
+    },
+    {
+      "id": 8,
+      "nome": "Gabinete Mid-Tower Airflow Vidro Temperado",
+      "descricao": "Gabinete ATX com painel frontal em malha de alto fluxo de ar, lateral em vidro temperado e suporte para radiador de 360mm.",
+      "preco": 459.00,
+      "imagem": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80",
+      "estoque": 4
+    },
+    {
+      "id": 9,
+      "nome": "Teclado Slim Compacto Minimalista",
+      "descricao": "Teclado compacto de perfil baixo com teclas silenciosas, layout ABNT2 e estrutura reforçada em alumínio escovado.",
+      "preco": 289.90,
+      "imagem": "https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=800&q=80",
+      "estoque": 9
+    }
+  ]
+}
