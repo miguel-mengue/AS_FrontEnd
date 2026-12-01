@@ -4,34 +4,27 @@ import { EstadoErro } from '../components/EstadoErro'
 import { EstadoVazio } from '../components/EstadoVazio'
 import { ModalConfirmacao } from '../components/ModalConfirmacao'
 import { ProdutoCard } from '../components/ProdutoCard'
-import { useCarrinho } from '../hooks/useCarrinho'
 import { excluirProduto, listarProdutos } from '../services/produtosService'
 
-/**
- * Página inicial com a listagem de produtos da loja.
- */
 export function Home() {
   const [produtos, setProdutos] = useState([])
   const [carregando, setCarregando] = useState(true)
-  const [erro, setErro] = useState(null)
-  const [tentativa, setTentativa] = useState(0)
+  const [erro, setErro] = useState(false)
   const [produtoParaExcluir, setProdutoParaExcluir] = useState(null)
   const [excluindo, setExcluindo] = useState(false)
   const [erroExclusao, setErroExclusao] = useState('')
 
-  const { removerItem } = useCarrinho()
-
   useEffect(() => {
     const controller = new AbortController()
 
-    async function buscar() {
+    async function carregar() {
       try {
         const dados = await listarProdutos(controller.signal)
         setProdutos(dados)
-        setErro(null)
+        setErro(false)
       } catch (error) {
         if (error.name !== 'AbortError') {
-          setErro('Não foi possível conectar à API de produtos.')
+          setErro(true)
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -40,15 +33,23 @@ export function Home() {
       }
     }
 
-    buscar()
+    carregar()
 
     return () => controller.abort()
-  }, [tentativa])
+  }, [])
 
-  function tentarNovamente() {
+  async function tentarNovamente() {
     setCarregando(true)
-    setErro(null)
-    setTentativa((atual) => atual + 1)
+    setErro(false)
+
+    try {
+      const dados = await listarProdutos()
+      setProdutos(dados)
+    } catch {
+      setErro(true)
+    } finally {
+      setCarregando(false)
+    }
   }
 
   async function confirmarExclusao() {
@@ -59,17 +60,12 @@ export function Home() {
 
     try {
       await excluirProduto(produtoParaExcluir.id)
-      setProdutos((listaAtual) =>
-        listaAtual.filter(
-          (item) => String(item.id) !== String(produtoParaExcluir.id)
-        )
+      setProdutos((atual) =>
+        atual.filter((item) => String(item.id) !== String(produtoParaExcluir.id))
       )
-      removerItem(produtoParaExcluir.id)
       setProdutoParaExcluir(null)
     } catch {
-      setErroExclusao(
-        'Não foi possível excluir o produto. Verifique se a API está em execução.'
-      )
+      setErroExclusao('Não foi possível excluir o produto. Tente novamente.')
       setProdutoParaExcluir(null)
     } finally {
       setExcluindo(false)
@@ -104,12 +100,12 @@ export function Home() {
         </div>
       )}
 
-      {carregando && <EstadoCarregando mensagem="Carregando produtos da loja..." />}
+      {carregando && <EstadoCarregando mensagem="Carregando produtos..." />}
 
       {!carregando && erro && (
         <EstadoErro
           titulo="Erro de comunicação com a API"
-          mensagem="Não foi possível carregar os produtos. Certifique-se de que o JSON Server está rodando e tente novamente."
+          mensagem="Não foi possível carregar os produtos. Verifique se o JSON Server está rodando."
           onTentarNovamente={tentarNovamente}
         />
       )}
@@ -117,7 +113,7 @@ export function Home() {
       {!carregando && !erro && produtos.length === 0 && (
         <EstadoVazio
           titulo="Nenhum produto cadastrado"
-          mensagem="A lista de produtos está vazia no momento. Cadastre um novo produto para exibir aqui."
+          mensagem="A lista de produtos está vazia no momento."
           textoAcao="Cadastrar produto"
           destinoAcao="/cadastro"
         />
@@ -143,7 +139,7 @@ export function Home() {
         titulo="Confirmar exclusão"
         descricao={
           produtoParaExcluir
-            ? `Tem certeza que deseja excluir "${produtoParaExcluir.nome}"? Esta ação não pode ser desfeita.`
+            ? `Tem certeza que deseja excluir "${produtoParaExcluir.nome}"?`
             : ''
         }
         textoConfirmar="Excluir produto"

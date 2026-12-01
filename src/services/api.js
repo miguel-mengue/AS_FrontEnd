@@ -1,22 +1,18 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
 
-/**
- * Executa uma requisição HTTP usando fetch nativo contra a API configurada.
- * Lança erro enriquecido com `status` quando a resposta HTTP não for 2xx.
- */
 export async function request(endpoint, options = {}) {
-  const { headers, ...restOptions } = options
+  const { headers, ...rest } = options
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     headers: {
       'Content-Type': 'application/json',
       ...headers,
     },
-    ...restOptions,
+    ...rest,
   })
 
   if (!response.ok) {
-    const error = new Error(`Erro na requisição (${response.status})`)
+    const error = new Error(`Erro HTTP ${response.status}`)
     error.status = response.status
     throw error
   }
@@ -27,5 +23,3 @@ export async function request(endpoint, options = {}) {
 
   return response.json()
 }
-
-export { API_BASE_URL }

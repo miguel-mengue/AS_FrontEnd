@@ -1,9 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { Header } from './Header'
 
-/**
- * Layout comum compartilhado pelas rotas, renderizando o cabeçalho e o conteúdo via Outlet.
- */
 export function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
@@ -14,7 +11,7 @@ export function Layout() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-        ByteStore &mdash; Mini E-commerce em React + JSON Server
+        ByteStore - Mini E-commerce React
       </footer>
     </div>
   )

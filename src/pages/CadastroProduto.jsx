@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { criarProduto } from '../services/produtosService'
 
-const ESTADO_INICIAL = {
+const VALORES_INICIAIS = {
   nome: '',
   descricao: '',
   preco: '',
@@ -10,10 +10,7 @@ const ESTADO_INICIAL = {
   estoque: '',
 }
 
-/**
- * Valida todos os campos obrigatórios do formulário de produto.
- */
-function validarCampos(valores) {
+function validarFormulario(valores) {
   const erros = {}
 
   if (valores.nome.trim().length < 3) {
@@ -24,42 +21,35 @@ function validarCampos(valores) {
     erros.descricao = 'A descrição do produto é obrigatória.'
   }
 
-  const precoNumero = Number(valores.preco)
-  if (
-    valores.preco.trim() === '' ||
-    Number.isNaN(precoNumero) ||
-    precoNumero <= 0
-  ) {
+  const preco = Number(valores.preco)
+  if (valores.preco.trim() === '' || Number.isNaN(preco) || preco <= 0) {
     erros.preco = 'Informe um preço válido maior que zero.'
   }
 
-  const imagemLimpa = valores.imagem.trim()
-  if (!imagemLimpa) {
+  const imagem = valores.imagem.trim()
+  if (!imagem) {
     erros.imagem = 'A URL da imagem é obrigatória.'
-  } else if (!/^https?:\/\/.+/i.test(imagemLimpa)) {
+  } else if (!/^https?:\/\/.+/i.test(imagem)) {
     erros.imagem = 'A URL da imagem deve iniciar com http:// ou https://.'
   }
 
-  const estoqueNumero = Number(valores.estoque)
+  const estoque = Number(valores.estoque)
   if (
     valores.estoque.trim() === '' ||
-    Number.isNaN(estoqueNumero) ||
-    !Number.isInteger(estoqueNumero) ||
-    estoqueNumero < 0
+    Number.isNaN(estoque) ||
+    !Number.isInteger(estoque) ||
+    estoque < 0
   ) {
-    erros.estoque = 'Informe um número inteiro de estoque maior ou igual a zero.'
+    erros.estoque = 'Informe um número inteiro maior ou igual a zero.'
   }
 
   return erros
 }
 
-/**
- * Página de cadastro de novos produtos com validação e foco automático no primeiro campo inválido.
- */
 export function CadastroProduto() {
   const navigate = useNavigate()
 
-  const [valores, setValores] = useState(ESTADO_INICIAL)
+  const [valores, setValores] = useState(VALORES_INICIAIS)
   const [erros, setErros] = useState({})
   const [enviando, setEnviando] = useState(false)
   const [erroEnvio, setErroEnvio] = useState('')
@@ -70,7 +60,7 @@ export function CadastroProduto() {
   const imagemRef = useRef(null)
   const estoqueRef = useRef(null)
 
-  const refsPorCampo = {
+  const refs = {
     nome: nomeRef,
     descricao: descricaoRef,
     preco: precoRef,
@@ -96,14 +86,14 @@ export function CadastroProduto() {
     event.preventDefault()
     setErroEnvio('')
 
-    const novosErros = validarCampos(valores)
+    const novosErros = validarFormulario(valores)
     setErros(novosErros)
 
-    const ordemCampos = ['nome', 'descricao', 'preco', 'imagem', 'estoque']
-    const primeiroInvalido = ordemCampos.find((campo) => novosErros[campo])
+    const ordem = ['nome', 'descricao', 'preco', 'imagem', 'estoque']
+    const primeiroInvalido = ordem.find((campo) => novosErros[campo])
 
     if (primeiroInvalido) {
-      refsPorCampo[primeiroInvalido].current?.focus()
+      refs[primeiroInvalido].current?.focus()
       return
     }
 
@@ -119,9 +109,7 @@ export function CadastroProduto() {
       })
       navigate('/')
     } catch {
-      setErroEnvio(
-        'Não foi possível cadastrar o produto. Verifique se a API está em execução e tente novamente.'
-      )
+      setErroEnvio('Não foi possível cadastrar o produto. Tente novamente.')
     } finally {
       setEnviando(false)
     }
@@ -129,7 +117,7 @@ export function CadastroProduto() {
 
   function inputClasses(campo) {
     const base =
-      'mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs transition focus:outline-none focus:ring-2'
+      'mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition focus:outline-none focus:ring-2'
 
     if (erros[campo]) {
       return `${base} border-red-500 bg-red-50/40 focus:border-red-600 focus:ring-red-200`
@@ -145,14 +133,14 @@ export function CadastroProduto() {
           Cadastrar Novo Produto
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Preencha os dados abaixo para adicionar um item ao catálogo da loja.
+          Preencha os dados abaixo para adicionar um item ao catálogo.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+        className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
       >
         {erroEnvio && (
           <div
@@ -197,7 +185,7 @@ export function CadastroProduto() {
             rows={4}
             value={valores.descricao}
             onChange={handleChange}
-            placeholder="Descreva as especificações e diferenciais do produto"
+            placeholder="Descreva as especificações do produto"
             aria-invalid={Boolean(erros.descricao)}
             aria-describedby={erros.descricao ? 'erro-descricao' : undefined}
             className={inputClasses('descricao')}

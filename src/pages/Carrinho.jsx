@@ -4,9 +4,6 @@ import { ImagemProduto } from '../components/ImagemProduto'
 import { useCarrinho } from '../hooks/useCarrinho'
 import { formatarPreco } from '../utils/formatters'
 
-/**
- * Página do carrinho de compras gerenciada pelo CarrinhoContext.
- */
 export function Carrinho() {
   const {
     itens,
@@ -27,7 +24,7 @@ export function Carrinho() {
         <EstadoVazio
           titulo="Seu carrinho está vazio"
           mensagem="Adicione produtos do catálogo para visualizar quantidades e o total da compra."
-          textoAcao="Explorar produtos"
+          textoAcao="Voltar para a Home"
           destinoAcao="/"
         />
       </section>
@@ -58,13 +55,12 @@ export function Carrinho() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           {itens.map((item) => {
-            const limiteAtingido = item.quantidade >= item.estoque
             const subtotal = item.preco * item.quantidade
 
             return (
               <article
                 key={item.id}
-                className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-4">
                   <ImagemProduto
@@ -84,19 +80,6 @@ export function Carrinho() {
                     <p className="mt-1 text-sm text-slate-600">
                       Preço unitário: {formatarPreco(item.preco)}
                     </p>
-                    <p className="text-xs text-slate-500">
-                      Estoque máximo: {item.estoque}{' '}
-                      {item.estoque === 1 ? 'unidade' : 'unidades'}
-                    </p>
-
-                    {limiteAtingido && (
-                      <p
-                        className="mt-1.5 text-xs font-semibold text-amber-700"
-                        role="alert"
-                      >
-                        Estoque máximo atingido para este item.
-                      </p>
-                    )}
                   </div>
                 </div>
 
@@ -122,9 +105,8 @@ export function Carrinho() {
                     <button
                       type="button"
                       onClick={() => aumentarQuantidade(item.id)}
-                      disabled={limiteAtingido}
                       aria-label={`Aumentar quantidade de ${item.nome}`}
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-base font-bold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-base font-bold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                     >
                       +
                     </button>
@@ -150,7 +132,7 @@ export function Carrinho() {
           })}
         </div>
 
-        <aside className="h-fit rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+        <aside className="h-fit rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-slate-900">Resumo do Carrinho</h2>
 
           <dl className="mt-4 space-y-2 border-b border-slate-200 pb-4 text-sm">

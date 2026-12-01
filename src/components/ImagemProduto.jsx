@@ -2,9 +2,6 @@ import { useState } from 'react'
 
 const IMAGEM_FALLBACK = '/placeholder-produto.svg'
 
-/**
- * Renderiza a imagem de um produto com fallback automático caso a URL falhe ao carregar.
- */
 export function ImagemProduto({ src, alt, className = '' }) {
   const [srcFalho, setSrcFalho] = useState(null)
 

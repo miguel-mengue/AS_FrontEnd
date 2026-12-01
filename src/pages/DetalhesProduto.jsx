@@ -8,23 +8,15 @@ import { useCarrinho } from '../hooks/useCarrinho'
 import { buscarProdutoPorId } from '../services/produtosService'
 import { formatarPreco } from '../utils/formatters'
 
-/**
- * Página de detalhes de um produto selecionado pelo parâmetro :id da URL.
- */
 export function DetalhesProduto() {
   const { id } = useParams()
-  const { itens, adicionarItem } = useCarrinho()
+  const { adicionarItem } = useCarrinho()
 
-  const [tentativa, setTentativa] = useState(0)
+  const [produto, setProduto] = useState(null)
+  const [naoEncontrado, setNaoEncontrado] = useState(false)
+  const [erroApi, setErroApi] = useState(false)
+  const [idCarregado, setIdCarregado] = useState(null)
   const [adicionadoId, setAdicionadoId] = useState(null)
-  const [resultado, setResultado] = useState({
-    chave: null,
-    produto: null,
-    naoEncontrado: false,
-    erroApi: false,
-  })
-
-  const chaveAtual = `${id}-${tentativa}`
 
   useEffect(() => {
     const controller = new AbortController()
@@ -32,76 +24,76 @@ export function DetalhesProduto() {
     async function carregar() {
       try {
         const dados = await buscarProdutoPorId(id, controller.signal)
-        setResultado({
-          chave: chaveAtual,
-          produto: dados,
-          naoEncontrado: false,
-          erroApi: false,
-        })
+        setProduto(dados)
+        setNaoEncontrado(false)
+        setErroApi(false)
       } catch (error) {
         if (error.name === 'AbortError') return
-
-        setResultado({
-          chave: chaveAtual,
-          produto: null,
-          naoEncontrado: error.status === 404,
-          erroApi: error.status !== 404,
-        })
+        setProduto(null)
+        setNaoEncontrado(error.status === 404)
+        setErroApi(error.status !== 404)
+      } finally {
+        if (!controller.signal.aborted) {
+          setIdCarregado(id)
+        }
       }
     }
 
     carregar()
 
     return () => controller.abort()
-  }, [id, chaveAtual])
+  }, [id])
 
-  const carregando = resultado.chave !== chaveAtual
+  async function tentarNovamente() {
+    setIdCarregado(null)
+    setErroApi(false)
+    setNaoEncontrado(false)
 
-  if (carregando) {
+    try {
+      const dados = await buscarProdutoPorId(id)
+      setProduto(dados)
+    } catch (error) {
+      setProduto(null)
+      setNaoEncontrado(error.status === 404)
+      setErroApi(error.status !== 404)
+    } finally {
+      setIdCarregado(id)
+    }
+  }
+
+  if (idCarregado !== id) {
     return <EstadoCarregando mensagem="Carregando detalhes do produto..." />
   }
 
-  if (resultado.naoEncontrado) {
+  if (naoEncontrado) {
     return (
       <EstadoVazio
         titulo="Produto não encontrado"
-        mensagem="O produto solicitado não existe ou foi removido do catálogo."
+        mensagem="O produto solicitado não existe ou foi removido."
         textoAcao="Voltar para a Home"
         destinoAcao="/"
       />
     )
   }
 
-  if (resultado.erroApi) {
+  if (erroApi) {
     return (
       <EstadoErro
         titulo="Erro ao carregar produto"
         mensagem="Não foi possível se comunicar com o servidor. Verifique se o JSON Server está rodando."
-        onTentarNovamente={() => setTentativa((atual) => atual + 1)}
+        onTentarNovamente={tentarNovamente}
       />
     )
   }
-
-  const { produto } = resultado
 
   if (!produto) {
     return null
   }
 
   const esgotado = Number(produto.estoque) === 0
-  const itemNoCarrinho = itens.find(
-    (item) => String(item.id) === String(produto.id)
-  )
-  const limiteAtingido =
-    !esgotado &&
-    Boolean(itemNoCarrinho) &&
-    itemNoCarrinho.quantidade >= Number(produto.estoque)
-
-  const botaoDesativado = esgotado || limiteAtingido
   const adicionadoRecentemente = adicionadoId === id
 
   function handleAdicionar() {
-    if (botaoDesativado) return
     adicionarItem(produto)
     setAdicionadoId(id)
   }
@@ -117,7 +109,7 @@ export function DetalhesProduto() {
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs md:grid md:grid-cols-2">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid md:grid-cols-2">
         <div className="relative aspect-[4/3] bg-slate-100 md:aspect-auto md:min-h-[380px]">
           <ImagemProduto
             src={produto.imagem}
@@ -126,7 +118,7 @@ export function DetalhesProduto() {
           />
 
           {esgotado && (
-            <span className="absolute top-4 right-4 rounded-full bg-red-600 px-3.5 py-1 text-xs font-bold tracking-wide text-white uppercase">
+            <span className="absolute top-4 right-4 rounded-full bg-red-600 px-3.5 py-1 text-xs font-bold text-white uppercase">
               Esgotado
             </span>
           )}
@@ -143,7 +135,7 @@ export function DetalhesProduto() {
             >
               {esgotado
                 ? 'Sem estoque'
-                : `Estoque disponível: ${produto.estoque} ${
+                : `Estoque: ${produto.estoque} ${
                     Number(produto.estoque) === 1 ? 'unidade' : 'unidades'
                   }`}
             </span>
@@ -160,7 +152,7 @@ export function DetalhesProduto() {
             </p>
 
             <div className="mt-6 border-t border-slate-200 pt-5">
-              <h2 className="text-sm font-semibold tracking-wide text-slate-700 uppercase">
+              <h2 className="text-sm font-semibold text-slate-700 uppercase">
                 Descrição
               </h2>
               <p className="mt-2 leading-relaxed text-slate-600">
@@ -170,17 +162,7 @@ export function DetalhesProduto() {
           </div>
 
           <div className="mt-8 space-y-3">
-            {limiteAtingido && (
-              <p
-                className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800"
-                role="alert"
-              >
-                Estoque máximo atingido ({itemNoCarrinho.quantidade} de{' '}
-                {produto.estoque} no carrinho).
-              </p>
-            )}
-
-            {adicionadoRecentemente && !limiteAtingido && (
+            {adicionadoRecentemente && (
               <p
                 className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800"
                 role="status"
@@ -194,15 +176,10 @@ export function DetalhesProduto() {
 
             <button
               type="button"
-              disabled={botaoDesativado}
               onClick={handleAdicionar}
-              className="w-full rounded-xl bg-indigo-600 px-5 py-3 text-base font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
+              className="w-full rounded-xl bg-indigo-600 px-5 py-3 text-base font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
-              {esgotado
-                ? 'Produto esgotado'
-                : limiteAtingido
-                  ? 'Estoque máximo atingido'
-                  : 'Adicionar ao carrinho'}
+              Adicionar ao carrinho
             </button>
           </div>
         </div>

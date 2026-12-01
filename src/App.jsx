@@ -1,15 +1,12 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { CarrinhoProvider } from './context/CarrinhoContext'
+import { CarrinhoProvider } from './context/CarrinhoProvider'
 import { CadastroProduto } from './pages/CadastroProduto'
 import { Carrinho } from './pages/Carrinho'
 import { DetalhesProduto } from './pages/DetalhesProduto'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 
-/**
- * Componente raiz responsável pelas rotas e pelo provedor global do carrinho.
- */
 export default function App() {
   return (
     <CarrinhoProvider>

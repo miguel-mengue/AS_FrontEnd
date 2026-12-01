@@ -1,10 +1,7 @@
-/**
- * Indicador visual de carregamento para requisições em andamento.
- */
 export function EstadoCarregando({ mensagem = 'Carregando...' }) {
   return (
     <div
-      className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-12 text-center shadow-xs"
+      className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-12 text-center shadow-sm"
       role="status"
       aria-live="polite"
     >

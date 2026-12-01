@@ -1,14 +1,11 @@
 import { useContext } from 'react'
-import { CarrinhoContext } from '../context/carrinhoContextInstance'
+import { CarrinhoContext } from '../context/carrinhoContext'
 
-/**
- * Hook personalizado para consumir o estado global do carrinho.
- */
 export function useCarrinho() {
   const contexto = useContext(CarrinhoContext)
 
   if (!contexto) {
-    throw new Error('useCarrinho deve ser usado dentro de um CarrinhoProvider')
+    throw new Error('useCarrinho deve ser usado dentro de CarrinhoProvider')
   }
 
   return contexto

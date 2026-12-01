@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-/**
- * Modal acessível para confirmação de ações destrutivas (como exclusão de produto).
- */
 export function ModalConfirmacao({
   aberto,
   titulo,
@@ -36,19 +33,16 @@ export function ModalConfirmacao({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-titulo"
-      aria-describedby="modal-descricao"
     >
       <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
         <h2 id="modal-titulo" className="text-lg font-bold text-slate-900">
           {titulo}
         </h2>
-        <p id="modal-descricao" className="mt-2 text-sm text-slate-600">
-          {descricao}
-        </p>
+        <p className="mt-2 text-sm text-slate-600">{descricao}</p>
 
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button

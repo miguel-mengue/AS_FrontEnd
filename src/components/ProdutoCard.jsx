@@ -2,14 +2,11 @@ import { Link } from 'react-router-dom'
 import { formatarPreco } from '../utils/formatters'
 import { ImagemProduto } from './ImagemProduto'
 
-/**
- * Card de produto exibido na listagem da Home.
- */
 export function ProdutoCard({ produto, onSolicitarExclusao }) {
   const esgotado = Number(produto.estoque) === 0
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition hover:shadow-md">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
         <ImagemProduto
           src={produto.imagem}
@@ -18,7 +15,7 @@ export function ProdutoCard({ produto, onSolicitarExclusao }) {
         />
 
         {esgotado && (
-          <span className="absolute top-3 right-3 rounded-full bg-red-600 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase shadow-xs">
+          <span className="absolute top-3 right-3 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white uppercase">
             Esgotado
           </span>
         )}
@@ -31,12 +28,6 @@ export function ProdutoCard({ produto, onSolicitarExclusao }) {
 
         <p className="mt-2 text-xl font-bold text-indigo-600">
           {formatarPreco(produto.preco)}
-        </p>
-
-        <p className="mt-1 text-xs text-slate-500">
-          {esgotado
-            ? 'Sem unidades disponíveis'
-            : `${produto.estoque} ${Number(produto.estoque) === 1 ? 'unidade disponível' : 'unidades disponíveis'}`}
         </p>
 
         <div className="mt-auto flex items-center gap-2 pt-4">
