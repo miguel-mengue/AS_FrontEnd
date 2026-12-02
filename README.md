@@ -116,17 +116,42 @@ A URL base fica centralizada apenas em `src/services/api.js` (`http://localhost:
 - `POST /produtos` (`criarProduto`): envia um novo produto no formato JSON.
 - `DELETE /produtos/:id` (`excluirProduto`): remove o produto escolhido na Home.
 
-Exemplo de corpo enviado no `POST /produtos`:
+### Exemplos de requisições
+
+**`GET /produtos` (resposta `200 OK`):**
+
+```json
+[
+  {
+    "id": 1,
+    "nome": "Teclado Mecânico Keychron K2 RGB",
+    "descricao": "Teclado mecânico compacto 75% sem fio com switches Brown táteis, retroiluminação RGB e conexão Bluetooth ou USB-C.",
+    "preco": 549.9,
+    "imagem": "https://images.unsplash.com/...",
+    "estoque": 8
+  }
+]
+```
+
+**`POST /produtos` (corpo enviado e resposta `201 Created`):**
 
 ```json
 {
   "nome": "Mousepad Gamer XL Control",
-  "descricao": "Superficie em tecido micro-texturizado com base emborrachada antiderrapante.",
+  "descricao": "Superfície em tecido micro-texturizado com base emborrachada antiderrapante.",
   "preco": 129.9,
   "imagem": "https://images.unsplash.com/...",
   "estoque": 15
 }
 ```
+
+**`DELETE /produtos/:id`:**
+
+```http
+DELETE http://localhost:3001/produtos/10
+```
+
+Retorna `200 OK` no JSON Server após remover o registro do `db.json`.
 
 ### Tratamento de loading e erros
 

@@ -7,16 +7,24 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependências e builds
 node_modules
 dist
 dist-ssr
-*.local
+coverage
 
-# Editor directories and files
+# Arquivos locais e variáveis de ambiente
+*.local
+.env
+.env.*
+!.env.example
+
+# Editores e sistema operacional
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
